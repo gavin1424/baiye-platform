@@ -5,16 +5,16 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 const root = join(process.cwd(), "dist", "client");
-const adsPaths = new Set(["google-ads", "merchant", "ordering", "ai", "platform", "pricing", "about", "faq", "contact", "privacy", "terms", "refund"]);
+const adsPaths = new Set(["google-ads", "merchant", "ordering", "ai", "platform", "pricing", "about", "faq", "contact", "privacy", "terms", "refund", "refund-policy", "shipping-policy"]);
 const vite = await createServer({ configFile: "vite.config.mjs", server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
-const { AdsPage, AdsInfoPage, AdsLegalPage } = await vite.ssrLoadModule("/src/pages/AdsPage.tsx");
+const { AdsPage, AdsInfoPage, AdsLegalPage, AdsPolicyPage } = await vite.ssrLoadModule("/src/pages/AdsPage.tsx");
 function renderAds(path) {
-  const element = path === "google-ads" ? createElement(AdsPage) : path === "privacy" || path === "terms" ? createElement(AdsLegalPage, { topic: path }) : createElement(AdsInfoPage, { topic: path });
+  const element = path === "google-ads" ? createElement(AdsPage) : path === "privacy" || path === "terms" ? createElement(AdsLegalPage, { topic: path }) : path === "refund-policy" || path === "shipping-policy" ? createElement(AdsPolicyPage, { topic: path }) : createElement(AdsInfoPage, { topic: path });
   return renderToString(element);
 }
 const paths = [
   "google-ads", "merchant", "ordering", "ai", "platform", "pricing", "about",
-  "contact", "faq", "privacy", "terms", "refund", "categories", "businesses",
+  "contact", "faq", "privacy", "terms", "refund", "refund-policy", "shipping-policy", "categories", "businesses",
   "collaborations", "marketplace", "shop", "demo-sites", "login", "register",
   "forgot-password", "how-it-works", "success-stories", "partner", "partner/apply",
   "partner/login", "partner/contract", "partner/dashboard", "member/login", "report", "join",

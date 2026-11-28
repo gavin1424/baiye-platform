@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, ChartBar, Check, ClipboardText, DeviceMobile, ForkKnife, Globe, ListChecks, MagicWand, QrCode, Storefront } from "@phosphor-icons/react";
 import { initAdsTracking, submitLead, trackAdsEvent } from "../ads-service";
 import "./AdsPage.css";
+import { COMPANY, CompanyContactCard, CompanyFooterInfo, REFUND_POLICY, SHIPPING_POLICY } from "../company";
 
 const base = import.meta.env.BASE_URL;
 const lineUrl = "https://line.me/ti/p/~mii460627";
@@ -116,7 +117,7 @@ export function AdsPage() {
       <section id="consult" className="ads-section ads-consult"><div className="ads-shell ads-consult-grid"><div><span className="ads-overline">LET'S TALK</span><h2>告訴我們你的店家需求</h2><p>留下聯絡方式與想了解的功能。我們會依你的營運情況，說明合適的方案與確切費用。</p><div className="ads-contact-links"><ActionLink href={lineUrl} event="line_click" light>LINE 諮詢</ActionLink><a href={phone} onClick={() => trackAdsEvent("phone_click")}>電話聯絡：0987-353-751</a></div></div><LeadForm /></div></section>
       <section className="ads-company"><div className="ads-shell"><h2>平台聯絡資訊</h2><p>創百業智慧鏈｜百工百業大平台</p><p>聯絡人：陳美玲　電話：0987-353-751　Email：<a href="mailto:mii460627@gmail.com">mii460627@gmail.com</a></p><p>LINE ID：mii460627</p></div></section>
     </main>
-    <footer className="ads-footer"><div className="ads-shell"><span>© {new Date().getFullYear()} 創百業智慧鏈</span><nav><a href="/privacy">隱私權政策</a><a href="/terms">使用條款</a><a href="/refund">退款／取消政策</a><a href="/contact">聯絡我們</a></nav></div></footer>
+    <AdsFooter />
     <div className="ads-mobile-actions"><a href={lineUrl} onClick={() => trackAdsEvent("line_click")}>LINE 諮詢</a><a href="#consult" onClick={() => trackAdsEvent("hero_cta_click")}>免費了解方案</a></div>
   </div>;
 }
@@ -126,7 +127,7 @@ const info: Record<string, [string, string, string[]]> = {
   ordering: ["LINE／線上點餐", "讓顧客用手機瀏覽商品並送出訂單，店家集中處理。", ["QR Code 入口", "取餐與預約流程", "實際 LINE 通知功能依方案確認"]],
   ai: ["AI 商家工具", "用數位工具協助整理內容與日常營運想法。", ["商品文案草稿", "常見問答整理", "行銷內容構思"]],
   platform: ["百工百業大平台", "連結各行各業的專業、資源與合作機會。", ["展示商家與服務", "尋找合作機會", "建立自己的數位經營能力"]],
-  refund: ["退款／取消政策", "正式交易前，請以個別方案契約與付款頁公告為準。", ["取消或退款申請請透過聯絡頁提出", "請提供訂單與付款資料以便核對", "確認後依契約約定及適用法規處理"]],
+  refund: ["退款／取消政策", "完整的退換貨與退費規定，請見「退換貨政策」頁面（/refund-policy）。", ["取消或退款申請請透過聯絡頁提出", "請提供訂單與付款資料以便核對", "確認後依退換貨政策、契約約定及適用法規處理"]],
   contact: ["聯絡我們", "告訴我們你的店家需求，或直接透過 LINE 與電話聯絡。", ["方案與費用諮詢", "網站與點餐需求", "帳號及服務問題"]],
   pricing: ["方案與價格", "價格與條件讀取正式方案目錄。實際付款與服務範圍以簽署的契約及報價為準。", []],
   about: ["關於創百業智慧鏈", "我們致力協助台灣店家與專業工作者運用網站、LINE 和數位工具，建立自己的數位經營能力。", ["專業 × 資源 × 機會", "降低中小企業數位化門檻", "連結百工百業的服務與需求"]],
@@ -136,7 +137,7 @@ export function AdsInfoPage({ topic }: { topic: keyof typeof info }) {
   const [title, intro, points] = info[topic];
   const plans = useCatalog();
   const visiblePoints = topic === "pricing" ? plans.map((plan) => `${plan.plan_id === "baiye_standard_18000_addons" ? "百工標準方案" : plan.plan_id === "baiye_commerce_ai_45000" ? "AI 智慧商城完整版" : "免 POS 機智慧點餐"}：${money(plan.price_minor)}／${plan.term_months} 個月${plan.trial_months ? `；前 ${plan.trial_months} 個月系統服務費 NT$0，另有開通費與保證金` : ""}`) : points;
-  return <div className="ads-page ads-info"><header className="ads-header"><div className="ads-shell ads-nav"><a href="/" className="ads-brand"><img src={`${base}brand/chuang-baiye-smart-chain-logo.png`} alt="創百業智慧鏈標誌" /><strong>創百業智慧鏈</strong></a><a href="/google-ads" className="ads-nav-cta">了解店家方案 <ArrowRight /></a></div></header><main className="ads-shell"><span className="ads-overline">創百業智慧鏈</span><h1>{title}</h1><p>{intro}</p><div className="ads-info-points">{visiblePoints.map((point) => <div key={point}><Check />{point}</div>)}</div>{topic === "contact" ? <div className="ads-consult-grid"><div><p>電話：<a href={phone}>0987-353-751</a><br />Email：<a href="mailto:mii460627@gmail.com">mii460627@gmail.com</a><br />LINE ID：mii460627</p><ActionLink href={lineUrl} event="line_click">LINE 諮詢</ActionLink></div><LeadForm /></div> : <a href="/google-ads#consult" className="ads-button">免費了解方案 <ArrowRight /></a>}</main><footer className="ads-footer"><div className="ads-shell"><a href="/privacy">隱私權政策</a><a href="/terms">使用條款</a><a href="/contact">聯絡我們</a></div></footer></div>;
+  return <div className="ads-page ads-info"><header className="ads-header"><div className="ads-shell ads-nav"><a href="/" className="ads-brand"><img src={`${base}brand/chuang-baiye-smart-chain-logo.png`} alt="創百業智慧鏈標誌" /><strong>創百業智慧鏈</strong></a><a href="/google-ads" className="ads-nav-cta">了解店家方案 <ArrowRight /></a></div></header><main className="ads-shell"><span className="ads-overline">創百業智慧鏈</span><h1>{title}</h1><p>{intro}</p><div className="ads-info-points">{visiblePoints.map((point) => <div key={point}><Check />{point}</div>)}</div>{topic === "contact" ? <div className="ads-consult-grid"><div><CompanyContactCard /><p className="ads-contact-extra">業務諮詢：<a href={phone}>0987-353-751</a><br />Email：<a href="mailto:mii460627@gmail.com">mii460627@gmail.com</a><br />LINE ID：mii460627</p><ActionLink href={lineUrl} event="line_click">LINE 諮詢</ActionLink></div><LeadForm /></div> : <a href="/google-ads#consult" className="ads-button">免費了解方案 <ArrowRight /></a>}</main><AdsFooter /></div>;
 }
 
 const legal: Record<string, [string, [string, string][]]> = {
@@ -146,7 +147,7 @@ const legal: Record<string, [string, [string, string][]]> = {
     ["第三方服務與追蹤", "網站使用 Cloudflare 提供網站與資料儲存服務。只有設定正式 Google Ads ID 後才載入 Google tag，用於衡量表單和聯絡點擊；網址中的 UTM 與 gclid 會隨表單保留。"],
     ["你的權利", "你可要求查詢、更正、停止使用或刪除個人資料。請透過聯絡頁或 mii460627@gmail.com 提出，我們會核對身分後處理。"],
   ]],
-  terms: ["使用條款", [
+  terms: ["服務條款", [
     ["服務內容", "創百業智慧鏈提供商家展示、線上服務與數位工具。各功能、交付範圍與使用期間以個別方案及正式契約為準。"],
     ["帳號與內容", "使用者應提供正確資訊，不得發布違法、侵權或誤導內容，並應妥善保管帳號。"],
     ["價格與付款", "方案價格與期間以正式方案目錄及個別有效契約為準。點餐方案如有開通費、保證金或體驗優惠，將於方案頁及簽約前揭露；付款方式與起算依正式契約。"],
@@ -155,5 +156,15 @@ const legal: Record<string, [string, [string, string][]]> = {
 };
 export function AdsLegalPage({ topic }: { topic: "privacy" | "terms" }) {
   const [title, sections] = legal[topic];
-  return <div className="ads-page ads-info"><header className="ads-header"><div className="ads-shell ads-nav"><a href="/" className="ads-brand"><img src={`${base}brand/chuang-baiye-smart-chain-logo.png`} alt="創百業智慧鏈標誌" /><strong>創百業智慧鏈</strong></a><a href="/contact" className="ads-nav-cta">聯絡我們 <ArrowRight /></a></div></header><main className="ads-shell ads-legal"><span className="ads-overline">網站政策</span><h1>{title}</h1><p>最後更新：2026 年 9 月 29 日</p>{sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</main><footer className="ads-footer"><div className="ads-shell"><a href="/privacy">隱私權政策</a><a href="/terms">使用條款</a><a href="/refund">退款／取消政策</a></div></footer></div>;
+  return <div className="ads-page ads-info"><header className="ads-header"><div className="ads-shell ads-nav"><a href="/" className="ads-brand"><img src={`${base}brand/chuang-baiye-smart-chain-logo.png`} alt="創百業智慧鏈標誌" /><strong>創百業智慧鏈</strong></a><a href="/contact" className="ads-nav-cta">聯絡我們 <ArrowRight /></a></div></header><main className="ads-shell ads-legal"><span className="ads-overline">網站政策</span><h1>{title}</h1><p>最後更新：2026 年 9 月 29 日</p>{sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</main><AdsFooter /></div>;
+}
+
+function AdsFooter() {
+  return <footer className="ads-footer"><div className="ads-shell"><CompanyFooterInfo className="ads-company-footer" /><span className="ads-copy">© {new Date().getFullYear()} {COMPANY.name}（創百業智慧鏈）</span></div></footer>;
+}
+
+const policies = { "refund-policy": REFUND_POLICY, "shipping-policy": SHIPPING_POLICY } as const;
+export function AdsPolicyPage({ topic }: { topic: keyof typeof policies }) {
+  const policy = policies[topic];
+  return <div className="ads-page ads-info"><header className="ads-header"><div className="ads-shell ads-nav"><a href="/" className="ads-brand"><img src={`${base}brand/chuang-baiye-smart-chain-logo.png`} alt="創百業智慧鏈標誌" /><strong>創百業智慧鏈</strong></a><a href="/contact" className="ads-nav-cta">聯絡我們 <ArrowRight /></a></div></header><main className="ads-shell ads-legal ads-policy"><span className="ads-overline">網站政策</span><h1>{policy.title}</h1><p>最後更新：{policy.updated}</p><p>{policy.intro}</p>{policy.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.body}</section>)}</main><AdsFooter /></div>;
 }

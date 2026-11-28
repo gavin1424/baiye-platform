@@ -9,7 +9,7 @@ import { AdminPartners, PartnerActivate, PartnerApply, PartnerContract, PartnerD
 import { JoinPage } from "./pages/JoinPages";
 import { AiChatWidget } from "./components/AiChatWidget";
 import { FaqPageV13, HowItWorksPageV13, MerchantPlanSelectPage, PricingPageV13, TermsPageV13 } from "./pages/CommercialV13Pages";
-import { AccountUnavailablePage, CatalogUnavailablePage, EmptyCollaborationPage, MerchantAccessUnavailablePage, ProductionContactPage, ProductionNotFoundPage, ProductionPrivacyPage, VerifiedBusinessesPage } from "./pages/ProductionPublicPages";
+import { AccountUnavailablePage, CatalogUnavailablePage, EmptyCollaborationPage, MerchantAccessUnavailablePage, ProductionContactPage, ProductionNotFoundPage, ProductionPrivacyPage, RefundPolicyPage, ShippingPolicyPage, VerifiedBusinessesPage } from "./pages/ProductionPublicPages";
 import { ProductionAdminOverview } from "./pages/ProductionAdminOverview";
 import { DepositSettlementPage, MerchantSettlementsUnavailablePage } from "./pages/DepositSettlementPage";
 import { PosComparisonPage } from "./pages/PosComparisonPage";
@@ -309,6 +309,8 @@ export function App() {
         <Route path="/contact" element={<ProductionContactPage />} />
         <Route path="/privacy" element={<ProductionPrivacyPage />} />
         <Route path="/terms" element={<TermsPageV13 />} />
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="/report" element={<ProductionContactPage />} />
         <Route path="/partner" element={<PartnerLanding />} />
         <Route path="/partner/apply" element={<PartnerApply />} />

@@ -1,3 +1,4 @@
+import { CompanyFooterInfo } from "./company";
 import {
   ArrowRight,
   Bell,
@@ -247,12 +248,11 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <div className="container">
+        <CompanyFooterInfo className="site-company-footer" />
+      </div>
       <div className="container footer-bottom">
-        <span>© 2026 創百業智慧鏈｜AI 智慧網站與百業數位升級平台</span>
-        <div>
-          <Link to="/privacy">隱私權政策</Link>
-          <Link to="/terms">使用條款</Link>
-        </div>
+        <span>© 2026 陳靈有限公司（創百業智慧鏈）｜AI 智慧網站與百業數位升級平台</span>
       </div>
     </footer>
   );

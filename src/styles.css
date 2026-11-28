@@ -16010,3 +16010,26 @@ body.home-detail-open .ai-chat{display:none}
 @media(max-width:650px){.pricing-v2-contract-actions .btn,.plan-contract-page .partner-workflow-actions .btn{width:100%;justify-content:center}.plan-contract-summary{grid-template-columns:1fr}.plan-contract-page .contract-document{padding:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-enter,.public-route-transition,.baiye-reveal,.baiye-reveal.is-visible,.card-stagger,.marketing-hero:after,.marketing-ambient,.immersive-home-hero:after,.immersive-feature:before,.home-feature-detail,.home-feature-panel{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}.premium-card,.premium-card:after,.premium-card svg{transition:none!important}.premium-card:hover,.premium-card:focus-within{transform:none}}
 @media(max-width:760px){.home-feature-contract-actions{grid-template-columns:1fr;gap:12px}.home-feature-contract-actions .btn{width:100%}}
+
+/* 公司資訊頁尾、退換貨／運送政策、聯絡我們（src/company.tsx） */
+.site-company-footer { padding: 22px 0 18px; border-top: 1px solid rgba(255, 255, 255, 0.09); color: #a6b6bd; font-size: 13px; line-height: 1.8; }
+.site-company-footer p { margin: 0; }
+.site-company-footer .company-footer-name { color: #fff; font-size: 14px; }
+.site-company-footer p:not(.company-footer-name) { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.site-company-footer a { color: #c7d3d9; }
+.site-company-footer a:hover { color: #fff; }
+.site-company-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.footer-bottom > div { flex-wrap: wrap; }
+.footer-bottom a { color: #a6b6bd; }
+@media (max-width: 700px) { .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 0; } .footer-bottom > div { gap: 10px 16px; } }
+.policy-page section { padding: 18px 0; border-top: 1px solid rgba(11, 53, 83, 0.12); }
+.policy-page section h2 { margin-bottom: 10px; }
+.policy-page section p, .policy-page section li { line-height: 1.85; }
+.policy-page section ul, .policy-page section ol { padding-left: 1.4em; display: grid; gap: 6px; }
+.policy-tbd { background: #fff1c2; color: #7a4a00; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+.company-contact-card h2 { margin: 0; }
+.company-contact-card .company-contact-brand { margin: 4px 0 14px; color: var(--baiye-muted, #5d6e7e); }
+.company-contact-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; margin: 0; }
+.company-contact-card dt { font-weight: 700; color: var(--baiye-muted, #5d6e7e); }
+.company-contact-card dd { margin: 0; overflow-wrap: anywhere; }
+.company-contact-card a { text-decoration: underline; }
