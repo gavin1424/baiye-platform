@@ -1,4 +1,5 @@
 import { initAdsTracking, submitLead, trackAdsEvent } from "./ads-service";
+import { annualizePlan, planPriceLine } from "./plan-billing";
 import "./ads-reset.css";
 import "./pages/AdsPage.css";
 
@@ -52,25 +53,26 @@ fetch("https://chuang-baiye-ai.baiye-platform.workers.dev/api/public/commercial-
   .then((response) => response.ok ? response.json() : Promise.reject())
   .then((catalog: { plans: Plan[] }) => {
     if (!Array.isArray(catalog.plans)) return;
-    const byId = (id: string) => catalog.plans.find((plan) => plan.plan_id === id);
+    const plans = catalog.plans.map((plan) => annualizePlan(plan));
+    const byId = (id: string) => plans.find((plan) => plan.plan_id === id);
     const standard = byId("baiye_standard_18000_addons");
     const commerce = byId("baiye_commerce_ai_45000");
     const ordering = byId("baiye_softpos_24000");
     if (!standard || !commerce || !ordering) return;
     const intro = document.querySelector("#pricing .ads-pricing-grid > div:first-child > p");
-    if (intro) intro.textContent = `依正式方案目錄：百工標準方案 ${money(standard.price_minor)}／${standard.term_months} 個月；AI 智慧商城完整版 ${money(commerce.price_minor)}／${commerce.term_months} 個月。額外設備、第三方服務與客製項目依正式報價確認。`;
+    if (intro) intro.textContent = `依正式方案目錄：百工標準方案 ${money(standard.price_minor)}、AI 智慧商城完整版 ${money(commerce.price_minor)}，皆為一次性網站建置與導入費（含首年 12 個月系統維運），次年起按年續約。額外設備、第三方服務與客製項目依正式報價確認。`;
     const price = document.querySelector("#pricing .ads-price");
     if (price) price.textContent = money(ordering.price_minor);
     const period = document.querySelector("#pricing .ads-price-card > strong");
-    if (period) period.textContent = `每 ${ordering.term_months} 個月`;
+    if (period) period.textContent = "年費（12 個月）";
     const detail = document.querySelector("#pricing .ads-price-card > p");
-    if (detail) detail.textContent = `前 ${ordering.trial_months} 個月系統服務費 NT$0。首次開通費 ${money(ordering.activation_fee_minor)}、保證金 ${money(ordering.deposit_minor)}；保證金可抵首個 ${ordering.term_months} 個月週期費用，該週期尚需 ${money(ordering.first_cycle_balance_minor)}。活動起算與適用條件以正式契約為準。`;
+    if (detail) detail.textContent = `前 ${ordering.trial_months} 個月系統服務費 NT$0；開通時收取一次性設備／系統導入費 ${money(ordering.activation_fee_minor)}。體驗期滿後按年計費，次年起按年續約，單次收費週期不超過 12 個月。活動起算與適用條件以正式契約為準。`;
     if (location.pathname.startsWith("/pricing")) {
       document.querySelectorAll(".ads-info-points > div").forEach((node, index) => {
         const plan = [standard, commerce, ordering][index];
         if (!plan) return;
         const label = ["百工標準方案", "AI 智慧商城完整版", "免 POS 機智慧點餐"][index];
-        node.textContent = `${label}：${money(plan.price_minor)}／${plan.term_months} 個月${plan.trial_months ? `；前 ${plan.trial_months} 個月系統服務費 NT$0，另有開通費與保證金` : ""}`;
+        node.textContent = planPriceLine(plan, label);
       });
     }
   })

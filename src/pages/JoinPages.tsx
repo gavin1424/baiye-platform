@@ -24,7 +24,7 @@ function JoinPlanCard({ plan }: { plan: CommercialPlan }) {
   };
   return <article className={`join-plan-card ${plan.plan_id.includes("softpos") ? "join-plan-softpos" : ""}`}>
     <h2>{plan.display_name}</h2>
-    <p className="join-plan-price">{formatTwd(plan.price_minor)}{plan.plan_id.includes("softpos") && <small>／24 個月</small>}</p>
+    <p className="join-plan-price">{formatTwd(plan.price_minor)}{plan.plan_id.includes("softpos") ? <small>／年（12 個月）</small> : <small> 一次性建置費（含首年 12 個月維運）</small>}</p>
     <button className="btn btn-primary" type="button" onClick={() => void openContract()} disabled={checking}>{checking ? "正在確認登入…" : "方案簽署合約"}</button>
   </article>;
 }

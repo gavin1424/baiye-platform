@@ -99,7 +99,7 @@ type DialogState = null | {
 const tabs: Array<[Tab, string]> = [
   ["overview", "財務總覽"],
   ["payments", "付款紀錄"],
-  ["deposits", "訂金代收"],
+  ["deposits", "訂金紀錄"],
   ["statements", "月結對帳單"],
   ["offset", "NT$18,000 抵付進度"],
   ["rules", "規則設定"],
@@ -657,7 +657,7 @@ function ActionDialog({
           {dialog.action === "source" && (
             <>
               <label>
-                代收角色
+                收款方式
                 <select
                   value={form.collection_role}
                   onChange={(event) =>
@@ -665,7 +665,7 @@ function ActionDialog({
                   }
                 >
                   <option value="manual_unclassified">人工未分類</option>
-                  <option value="platform_deposit">平台代收訂金</option>
+                  <option value="platform_deposit">平台串接訂金（商家自有金流）</option>
                   <option value="merchant_direct">店家直接收款</option>
                   <option value="order_balance">訂單尾款</option>
                   <option value="full_payment">全額付款</option>
@@ -684,7 +684,7 @@ function ActionDialog({
                 />
               </label>
               <label>
-                實際代收金額（元）
+                實際收款金額（元）
                 <input
                   inputMode="decimal"
                   value={form.actual_collected}
@@ -1068,7 +1068,7 @@ export function AdminFinancePage() {
       <header className="finance-hero">
         <div>
           <h1>財務管理 / 金流帳本</h1>
-          <p>既有付款帳本與選配的訂金代收月結服務分開管理。</p>
+          <p>既有付款帳本與選配的訂金串接與對帳報表服務分開管理。</p>
         </div>
       </header>
       <nav className="finance-tabs" aria-label="財務分頁">
@@ -1105,7 +1105,7 @@ export function AdminFinancePage() {
         <article className="finance-panel">
           <h2>付款來源資格</h2>
           <p className="finance-note">
-            只有覆核為「平台代收訂金」且符合資格的付款才會進入月結；舊付款及人工付款預設不納入。
+            只有覆核為「平台串接訂金」且符合資格的付款才會進入月結；舊付款及人工付款預設不納入。
           </p>
           <div className="finance-table-scroll">
             <table className="finance-table">
@@ -1281,7 +1281,7 @@ export function AdminFinancePage() {
                     <th>期間</th>
                     <th>預期／實際訂金</th>
                     <th>手續費</th>
-                    <th>應撥</th>
+                    <th>對帳淨額</th>
                     <th>待返還平台</th>
                     <th>下期承接</th>
                     <th>狀態</th>
@@ -1596,7 +1596,7 @@ export function AdminFinancePage() {
               <p>
                 平台服務費：{moneyMinor(preview.platform_service_fee_minor)}
               </p>
-              <p>應撥款：{moneyMinor(preview.merchant_payable_minor)}</p>
+              <p>對帳淨額：{moneyMinor(preview.merchant_payable_minor)}</p>
               <p>
                 店家待返還平台：
                 {moneyMinor(preview.merchant_due_to_platform_minor)}

@@ -1,3 +1,5 @@
+import { annualizePlan } from "./plan-billing";
+
 export type CommercialPlan = {
   plan_id: string;
   plan_slug: string;
@@ -55,7 +57,7 @@ export async function fetchCommercialCatalog(signal?: AbortSignal): Promise<Comm
   if (!response.ok) throw new Error("方案資料暫時無法載入");
   const data = await response.json() as CommercialCatalog;
   if (!data.server_authoritative || data.plans?.length !== 3) throw new Error("方案資料格式不完整");
-  return data;
+  return { ...data, plans: data.plans.map((plan) => annualizePlan(plan)) };
 }
 
 export const formatTwd = (minor: number) => `NT$${Math.round(minor / 100).toLocaleString("zh-TW")}`;

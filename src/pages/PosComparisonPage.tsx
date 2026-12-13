@@ -126,7 +126,7 @@ export function PosComparisonPage() {
                 適合需要品牌網站、LINE、AI、預約、會員、線上導流與跨產業營運工具的中小商家。
               </p>
               <strong>現階段推廣方案</strong>
-              <span>NT$18,000；前 2 年納入方案，第 3 年續用 NT$7,000</span>
+              <span>NT$18,000 一次性建置費（含首年 12 個月維運），次年起年費 NT$7,000</span>
             </article>
           </div>
           <div className="pos-compare-note">
@@ -175,14 +175,14 @@ export function PosComparisonPage() {
             </article>
             <article className="pos-cost-card pos-cost-card-featured">
               <span>創百業正式費用規則</span>
-              <strong>NT$25,000</strong>
-              <p>前 2 年方案 NT$18,000＋第 3 年續用 NT$7,000</p>
+              <strong>NT$32,000</strong>
+              <p>首年 NT$18,000（建置費含 12 個月維運）＋第 2、3 年每年 NT$7,000</p>
               <small>標準規格網站基礎建置免費附贈；客製功能與第三方費用另計。</small>
             </article>
             <article className="pos-cost-card pos-cost-card-difference">
               <span>三年平台費用差額</span>
-              <strong>NT$46,190</strong>
-              <p>約為上述 iCHEF 標準軟體費用的 64.9%</p>
+              <strong>NT$39,190</strong>
+              <p>約為上述 iCHEF 標準軟體費用的 55.0%</p>
               <small>此為費用比較，不得解讀為功能、硬體或服務內容完全相同。</small>
             </article>
           </div>

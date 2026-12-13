@@ -85,7 +85,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/member-benefits": "會員回購經營｜創百業智慧鏈",
   "/business-financing": "商家融資合作專區｜創百業智慧鏈",
   "/admin/financing": "商家融資合作管理｜創百業智慧鏈",
-  "/services/deposit-settlement": "訂金代收與月結對帳服務｜創百業智慧鏈",
+  "/services/deposit-settlement": "商家自有金流訂金串接與對帳報表｜創百業智慧鏈",
   "/merchant/settlements": "商家月結對帳｜創百業智慧鏈",
   "/partner": "承攬夥伴中心｜創百業智慧鏈",
   "/partner/apply": "承攬夥伴合作申請｜創百業智慧鏈",
@@ -152,7 +152,7 @@ function ScrollAndMetadata() {
     const activeTitle = IS_BEEF_NOODLE_DEMO ? demoTitle : title;
     document.title = activeTitle;
     const publicDescription = path === "/pricing"
-      ? "比較百工標準網站、AI 智慧商城與免 POS 機智慧點餐方案，清楚了解價格、服務期間、加購、試用與保證金。"
+      ? "比較百工標準網站、AI 智慧商城與免 POS 機智慧點餐方案，清楚了解價格、收費週期、加購、試用與導入費。"
       : path === "/member-benefits"
         ? "透過會員資料、消費紀錄、優惠券、LINE互動、網站預約與顧客喚回，協助商家建立熟客與會員回購經營系統。"
         : "創百業智慧鏈整合商家網站、AI 智能客服、LINE、會員、預約、智慧商城與免 POS 機點餐，協助百業完成數位升級。";
